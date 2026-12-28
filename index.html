@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجزيرة | منصة قرية الجزيرة التعليمية</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef6f4;--card:#fff;--ink:#0f2a3a;--sea:#08756f;--on:#fff;--sand:#e9b44c;--line:#c9ded9}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b1d27;--card:#12303c;--ink:#e6f4f1;--sea:#45c4b0;--on:#06231f;--line:#24505c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,sans-serif}
+header,main,footer{max-width:760px;margin:auto;padding:14px}
+h1,h2{font-family:'Reem Kufi',Tajawal,sans-serif;margin:.3em 0;color:var(--sea)}h1{font-size:2.6rem}
+a{color:inherit;text-decoration:none}
+nav{display:flex;gap:8px;justify-content:space-between;align-items:center}
+button,select,input,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0}
+button{cursor:pointer}.on,.go{background:var(--sea);color:var(--on);border-color:var(--sea)}
+.hero{width:100%;height:190px;border-radius:120px 120px 16px 16px;display:block;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-bottom:4px solid var(--sand);border-radius:14px;padding:14px;text-align:center;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>input{flex:1}
+output{display:block;font-size:1.5rem;font-weight:700;direction:ltr;text-align:center;padding:10px}
+:focus-visible{outline:3px solid var(--sand)}footer{text-align:center}
+</style></head><body>
+<header><nav><a href="#home" class="btn" id="home"></a><div>
+<button data-l="0">ع</button> <button data-l="1">FR</button> <button data-l="2">EN</button></div></nav></header>
+<main id="app"></main><footer id="foot"></footer>
+<script src="data.js"></script>
+<script>
+let L=0;try{L=+localStorage.lang||0}catch(e){}
+const T=s=>s.split('|')[L];
+const $=s=>document.querySelector(s);
+const P={books:'📚 الكتب المدرسية|📚 Manuels|📚 Textbooks',exams:'📝 المسابقات والحلول|📝 Examens et corrigés|📝 Past exams',calc:'🧮 الآلة الذكية|🧮 Calculatrice|🧮 Calculator',units:'📏 تحويل الوحدات|📏 Conversions|📏 Unit converter',cs:'💻 علوم الحاسوب|💻 Informatique|💻 Computer science',avg:'📊 حساب المعدل|📊 Ma moyenne|📊 My average'};
+const C=[['الابتدائي|Fondamental|Primary',6,'AF',1],['الإعدادي|Collège|Middle school',4,'AS',1],['الثانوي|Lycée|High school',3,'AS',5]];
+const tile=(h,t)=>`<a class="tile" href="#${h}">${t}</a>`;
+function files(f){const r=(window.FILES||[]).filter(f);return r.length?'<div class="grid">'+r.map(x=>`<a class="tile" href="${encodeURI(x.file)}" target="_blank">📄 ${x.title}<br><small>${x.level}</small></a>`).join('')+'</div>':`<p>${T('لم تُضف الملفات بعد، ستتوفر قريباً.|Aucun fichier pour le moment.|No files yet.')}</p>`}
+const levels=p=>C.map(([n,c,s,a])=>`<h2>${T(n)}</h2><div class="grid">`+Array.from({length:c},(_,i)=>tile(p+'/'+(a+i)+s,(a+i)+s)).join('')+'</div>').join('');
+const art=`<svg class="hero" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="الجزيرة"><path fill="#9fd8e0" d="M0 0h400v190H0z"/><circle cx="310" cy="50" r="26" fill="#f6c453"/><path fill="#0f8f8a" d="M0 120h400v70H0z"/><path fill="#e9b44c" d="M40 160q160-90 320 0z"/><path stroke="#7a4b24" stroke-width="7" fill="none" d="M150 130q-5-40 8-70"/><path fill="#1d6b3a" d="M158 62q-45-20-55 15q25-20 55-15q-20-45-50-30q35 0 50 30q10-45 48-35q-35 8-48 35q35-20 55 12q-25-18-55-12z"/><path fill="#fff4dc" d="M205 110h50v30h-50z"/><path fill="#a4552d" d="M198 112l32-25 32 25z"/></svg>`;
+const U={'الطول|Longueur|Length':{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,in:.0254},'الكتلة|Masse|Mass':{kg:1,g:.001,mg:1e-6,t:1000,lb:.45359237},'المساحة|Aire|Area':{'m²':1,'km²':1e6,'cm²':1e-4,ha:1e4},'الحجم|Volume|Volume':{L:1,mL:.001,'m³':1000,'cm³':.001},'الزمن|Temps|Time':{s:1,min:60,h:3600,day:86400},'السرعة|Vitesse|Speed':{'m/s':1,'km/h':1/3.6},'البيانات|Données|Data':{B:1,KB:1024,MB:1048576,GB:1073741824},'الحرارة|Température|Temperature':{'°C':1,'°F':1,K:1}};
+const fmt=x=>Number.isFinite(x)?String(Number(x.toPrecision(12))):'—';
+function evaluate(src){
+ let s=src.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/من|\bde\b|\bof\b/g,'*').replace(/[×x]/g,'*').replace(/÷/g,'/').replace(/[,٫]/g,'.').replace(/\s/g,'');
+ const t=s.match(/\d+\.?\d*|\.\d+|sqrt|sin|cos|tan|log|ln|pi|π|√|./g)||[];let i=0;
+ const F={sqrt:Math.sqrt,'√':Math.sqrt,sin:v=>Math.sin(v*Math.PI/180),cos:v=>Math.cos(v*Math.PI/180),tan:v=>Math.tan(v*Math.PI/180),log:Math.log10,ln:Math.log};
+ const sum=()=>{let v=term();while(t[i]==='+'||t[i]==='-')v=t[i++]==='+'?v+term():v-term();return v};
+ const term=()=>{let v=fac();while(t[i]==='*'||t[i]==='/')v=t[i++]==='*'?v*fac():v/fac();return v};
+ const fac=()=>{if(t[i]==='-'){i++;return -fac()}let v=atom();while(t[i]==='%'){i++;v/=100}if(t[i]==='^'){i++;v=v**fac()}return v};
+ const atom=()=>{const k=t[i++];if(k==='('){const v=sum();if(t[i++]!==')')throw 0;return v}if(F[k])return F[k](atom());if(k==='pi'||k==='π')return Math.PI;if(!/^\.?\d/.test(k||''))throw 0;return +k};
+ const v=sum();if(i<t.length)throw 0;return v}
+const V={
+ home:()=>art+`<h1>${T('الجزيرة|El Jezira|El Jezira')}</h1><p>${T('منصة التعليم لشباب قرية الجزيرة وجميع سكانها.|La plateforme éducative du village El Jezira.|The learning platform of El Jezira village.')}</p><div class="grid">${Object.keys(P).map(k=>tile(k,T(P[k]))).join('')}</div>`,
+ books:l=>l?`<h2>${l}</h2>`+files(x=>x.level===l&&x.type==='book'):levels('books'),
+ exams:l=>`<div class="row">${[['','الكل|Tout|All'],['4AS','ابريفه|BEPC|BEPC'],['7AS','باكلوريا|Bac|Baccalaureate']].map(([v,n])=>`<a class="btn ${(l||'')===v?'on':''}" href="#exams/${v}">${T(n)}</a>`).join('')}</div>`+files(x=>x.type!=='book'&&(!l||x.level===l)),
+ calc:()=>`<p>${T('اكتب مثل: 15% من 200 أو sqrt(81)+2^3 (الزوايا بالدرجات)|Ex : 15% de 200, sqrt(81)+2^3 (degrés)|E.g. 15% of 200, sqrt(81)+2^3 (degrees)')}</p><div class="row"><input id="e" dir="ltr"></div><output id="r"></output><h2>ax² + bx + c = 0</h2><div class="row" dir="ltr">${['a','b','c'].map(n=>`<input id="${n}" type="number" placeholder="${n}">`).join('')}</div><output id="q"></output>`,
+ units:()=>`<div class="row"><select id="cat">${Object.keys(U).map((k,i)=>`<option value="${i}">${T(k)}</option>`).join('')}</select></div><div class="row"><input id="v" type="number" value="1"><select id="f"></select><select id="t"></select></div><output id="r"></output>`,
+ cs:()=>`<h2>${T('عشري ← ثنائي وست عشري|Décimal → binaire, hexa|Decimal → binary, hex')}</h2><div class="row"><input id="n" type="number" min="0" step="1"></div><output id="r"></output><div class="tile">${T('المعالج ينفّذ التعليمات، والذاكرة RAM مؤقتة، والقرص يحفظ الملفات. البت 0 أو 1، والبايت 8 بتات.|Le processeur exécute, la RAM est temporaire, le disque conserve. 1 octet = 8 bits.|The CPU runs instructions, RAM is temporary, the disk stores files. 1 byte = 8 bits.')}</div><div class="tile" dir="ltr">Ctrl+C / Ctrl+V / Ctrl+Z / Ctrl+S</div>`,
+ avg:()=>`<p>${T('أدخل النقطة (من 20) والضارب لكل مادة.|Note sur 20 et coefficient.|Mark out of 20 and coefficient.')}</p>`+Array(8).fill(`<div class="row"><input class="m" type="number" min="0" max="20" placeholder="/20"><input class="k" type="number" min="1" placeholder="×"></div>`).join('')+'<output id="r"></output>'};
+function fill(){const u=Object.values(U)[$('#cat').value];$('#f').innerHTML=$('#t').innerHTML=Object.keys(u).map(k=>`<option>${k}</option>`).join('');$('#t').selectedIndex=1}
+function run(){const[p]=location.hash.slice(1).split('/');
+ if(p==='calc'){try{$('#r').value=$('#e').value?fmt(evaluate($('#e').value)):''}catch(e){$('#r').value='…'}
+  const[a,b,c]=['a','b','c'].map(n=>$('#'+n).value);let q='';
+  if(a!==''&&b!==''&&c!==''&&+a!==0){const d=b*b-4*a*c;q=d<0?T('لا حل حقيقي|Pas de solution réelle|No real solution'):[...new Set([fmt((-b-Math.sqrt(d))/(2*a)),fmt((-b+Math.sqrt(d))/(2*a))])].join(' ; ')}$('#q').value=q}
+ if(p==='units'){const u=Object.values(U)[$('#cat').value],f=$('#f').value,t=$('#t').value;let x=$('#v').value;if(x===''){$('#r').value='';return}x=+x;
+  if(u['°C']){const c=f==='°F'?(x-32)/1.8:f==='K'?x-273.15:x;x=t==='°F'?c*1.8+32:t==='K'?c+273.15:c}else x=x*u[f]/u[t];$('#r').value=fmt(x)+' '+t}
+ if(p==='cs'){const v=$('#n').value,n=+v;$('#r').value=v!==''&&Number.isSafeInteger(n)&&n>=0?n.toString(2)+'₂ | '+n.toString(16).toUpperCase()+'₁₆':''}
+ if(p==='avg'){let s=0,w=0;document.querySelectorAll('.m').forEach((m,i)=>{const k=+document.querySelectorAll('.k')[i].value;if(m.value!==''&&k>0&&+m.value>=0&&+m.value<=20){s+=m.value*k;w+=k}});$('#r').value=w?(s/w).toFixed(2)+' / 20':''}}
+function show(){const[p,a]=location.hash.slice(1).split('/'),k=V[p]?p:'home';
+ document.documentElement.lang=['ar','fr','en'][L];document.documentElement.dir=L?'ltr':'rtl';
+ $('#home').textContent=T('🏝️ الرئيسية|🏝️ Accueil|🏝️ Home');
+ $('#app').innerHTML=(P[k]?`<h2>${T(P[k])}</h2>`:'')+V[k](a);
+ $('#foot').textContent=T('قرية الجزيرة: نتعلم معاً|El Jezira : apprendre ensemble|El Jezira: learning together');
+ document.querySelectorAll('[data-l]').forEach(b=>b.className=+b.dataset.l===L?'on':'');
+ if(k==='units')fill();scrollTo(0,0)}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{L=+b.dataset.l;try{localStorage.lang=L}catch(e){}show()});
+$('#app').addEventListener('input',e=>{if(e.target.id==='cat')fill();run()});
+onhashchange=show;show();
+</script></body></html>
